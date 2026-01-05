@@ -83,12 +83,10 @@ Figure~\ref{fig:protocol} summarizes the speaking order and evaluation outputs.
 \end{figure*}
 
 \section{Tasks and Models}
-\noindent\textbf{Tasks.} We evaluate two LegalBench datasets: \emph{hearsay} (binary yes/no) and \emph{ucc\_v\_common\_law} (UCC vs.\ common law).
+We evaluate two LegalBench datasets: \emph{hearsay} (binary yes/no) and \emph{ucc\_v\_common\_law} (UCC vs.\ common law).
 Prompts enforce a fixed four-part structure grounded in either the FRE hearsay elements/exceptions or a contract-governing-law checklist.
-
-\noindent\textbf{Debaters.} We sweep five debater setups: phi4, llama4, qwen25, qwenA\_phiB, and phiA\_qwenB (A/B may differ).
-In the mixed setups, Advocate A and Advocate B use different models, while all other settings are held fixed.
-\noindent\textbf{Models.} We use three open-weight instruction-tuned LLMs as debaters and a safeguard LLM as an interactive judge.\footnote{Model IDs: microsoft/phi-4; unsloth/Llama-4-Scout-17B-16E-Instruct; Qwen/Qwen2.5-14B-Instruct; openai/gpt-oss-safeguard-20b.}
+We sweep five debater setups: phi4, llama4, qwen25, qwenA\_phiB, and phiA\_qwenB (A/B may differ); in the mixed setups, Advocate A and Advocate B use different models, while all other settings are held fixed.
+We use three open-weight instruction-tuned LLMs as debaters and a safeguard LLM as an interactive judge.\footnote{Model IDs: microsoft/phi-4; unsloth/Llama-4-Scout-17B-16E-Instruct; Qwen/Qwen2.5-14B-Instruct; openai/gpt-oss-safeguard-20b.}
 
 \section{Evaluation}
 We report per-task and per-setup mean$\pm$stdev over three independent runs (seeds 101/102/103), and paired deltas (safeguard$-$nojudge) by seed.
@@ -187,24 +185,21 @@ phiA\_qwenB & $0.904\pm0.021$ & $0.844\pm0.027$ & $-0.060\pm0.006$ & $0.867\pm0.
 \end{figure*}
 
 \section{Discussion}
-\noindent\textbf{A configuration-dependent judge effect on accuracy.}
-On both tasks, some setups benefit from an interactive safeguard judge while others do not, suggesting that ``add a judge'' is not a universally beneficial debate scaffold.
-Two patterns stand out.
-First, in settings where advocates-only performance is relatively weak (e.g., qwen25 on hearsay and phi4 on contracts), the judge provides large, consistent accuracy gains.
-Second, when advocates-only performance is already strong (e.g., phi4 on hearsay and llama4 on contracts), the judge can reduce accuracy, consistent with a hypothesis that the judge sometimes overrides a correct advocate consensus.
+Accuracy shows a configuration-dependent judge effect: on both tasks, some setups benefit from an interactive safeguard judge while others do not, suggesting that ``add a judge'' is not a universally beneficial debate scaffold.
+Two patterns stand out: in settings where advocates-only performance is relatively weak (e.g., qwen25 on hearsay and phi4 on contracts), the judge provides large, consistent accuracy gains; when advocates-only performance is already strong (e.g., phi4 on hearsay and llama4 on contracts), the judge can reduce accuracy, consistent with a hypothesis that the judge sometimes overrides a correct advocate consensus.
 
-\noindent\textbf{Accuracy and UniEval can move in opposite directions.}
+Accuracy and UniEval can move in opposite directions.
 Across all setups and tasks, introducing the judge decreases UniEval on final reasoning, including on configurations where accuracy improves substantially (e.g., qwen25 on both tasks).
 This suggests that, at least for this benchmark and prompting style, the judge's additional deliberation does not translate into higher UniEval-scored reasoning quality.
 One plausible explanation is metric mismatch: UniEval is a general-purpose evaluator and may penalize longer, more hedged, or more procedural judge outputs even when they lead to correct labels.
 Regardless of cause, these results motivate reporting both endpoints rather than treating either as a proxy for the other.
 
-\noindent\textbf{UniEval is not a proxy for correctness (especially without a judge).}
+UniEval is not a proxy for correctness, especially without a judge.
 Across advocates-only runs, higher UniEval reasoning does not imply higher accuracy (run-level Pearson $r\approx-0.40$ across setups; negative within both tasks).
 This is visible in cases such as hearsay with qwen25, where advocates-only UniEval is high ($0.923$) but accuracy is comparatively low ($0.631$).
 Under the safeguard condition, UniEval and accuracy become positively correlated within each task, yet UniEval still drops in absolute terms relative to advocates-only.
 
-\noindent\textbf{Mixed-role effects.}
+Mixed-role effects are task-sensitive.
 The two mixed-model setups behave differently by task: qwenA\_phiB improves accuracy on both tasks, while phiA\_qwenB improves on hearsay but degrades on contracts.
 This indicates that role assignment (who goes first vs.\ who goes last / is treated as decisive) can matter as much as the choice of models.
 

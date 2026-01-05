@@ -1,0 +1,53 @@
+# Byte-compiled / caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local envs
+.venv/
+venv/
+.env
+
+# Logs / job outputs
+logs/
+*.out
+*.err
+*.log
+*.fls
+
+# Large local artifacts / runs (kept outside the repo)
+/storage3-ciber/
+legalbench_judge_effect_runs/
+
+# Generated paper build artifacts
+paper/build/
+
+# Generated plots/tables are committed (paper/ + paper_assets/out), but keep
+# intermediate images if any future script creates them.
+*.tmp
+
+# Presentation / exploratory artifacts (not needed for the paper)
+presentation_runs/
+combined_legalbench_runs_presentation.json
+*.docx
+*.pptx
+*.wrapped.txt
+mad_cuad/
+cuad_standard_*_discussion_log_*.json
+cuad_standard_*.json
+full_mistral.log
+full_run.log
+live_run.log
+contracts_legal_*.log
+contracts_mistral7b_*.log
+hearsay_legal_*.log
+hearsay_mistral7b_*.log
+legal_mistral_*.log
+smoke*.log
+
+# Ad hoc results files in repo root
+results*.jsonl
+results*.json
+rpc_queue/

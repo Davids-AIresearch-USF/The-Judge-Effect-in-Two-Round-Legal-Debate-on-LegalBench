@@ -1,0 +1,6 @@
+[submodule "UniEval"]
+	path = UniEval
+	url = https://github.com/maszhongming/UniEval.git
+[submodule "mad_framework"]
+	path = mad_framework
+	url = https://github.com/Advancing-Machine-Human-Reasoning-Lab/mad_framework

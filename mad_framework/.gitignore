@@ -1,0 +1,17 @@
+__pycache__
+mad_efficient/results
+mad_efficient/results_base
+mad_efficient/metrics
+mad_cuad/results
+mad_cuad/results_base
+mad_cuad/retrieval
+
+
+# Environments
+mad_framework/.env
+mad_efficient/.env
+mad_cuad/.env
+.env
+.venv
+
+
